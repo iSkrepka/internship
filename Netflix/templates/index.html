@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Каталог — Netflix Catalog{% endblock %}
+{% block content %}
+
+<div style="display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
+    <div style="background: #161926; padding: 14px 20px; border-radius: 8px; border: 1px solid #262b40;">
+        Найдено записей: <strong>{{ total_count }}</strong>
+    </div>
+    {% for k, v in type_stats.items() %}
+    <div style="background: #161926; padding: 14px 20px; border-radius: 8px; border: 1px solid #262b40;">
+        {{ k }}: <strong>{{ v }}</strong>
+    </div>
+    {% endfor %}
+</div>
+
+<form method="get" action="/" style="background: #161926; padding: 16px; border-radius: 8px; border: 1px solid #262b40; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по названию...">
+
+    <select name="show_type">
+        <option value="">Все типы</option>
+        <option value="Movie" {% if show_type == 'Movie' %}selected{% endif %}>Movie</option>
+        <option value="TV Show" {% if show_type == 'TV Show' %}selected{% endif %}>TV Show</option>
+    </select>
+
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for cat in categories_list %}
+        <option value="{{ cat }}" {% if category == cat %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="rating">
+        <option value="">Все рейтинги</option>
+        {% for r in ratings_list %}
+        <option value="{{ r }}" {% if rating == r %}selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="number" name="year" value="{{ year }}" placeholder="Год выпуска (напр. 2019)">
+
+    <div style="display: flex; gap: 8px;">
+        <button type="submit" style="flex: 1;">Найти</button>
+        <a href="/" style="display: inline-flex; align-items: center; padding: 0 12px; background: #262b40; border-radius: 6px; color: #e2e8f0;">Сброс</a>
+    </div>
+</form>
+
+<div style="overflow-x: auto; background: #161926; border-radius: 8px; border: 1px solid #262b40;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+            <tr style="background: #1c2033; text-align: left; border-bottom: 1px solid #262b40;">
+                <th style="padding: 12px;">ID</th>
+                <th style="padding: 12px;">Тип</th>
+                <th style="padding: 12px;">Название</th>
+                <th style="padding: 12px;">Год</th>
+                <th style="padding: 12px;">Рейтинг</th>
+                <th style="padding: 12px;">Категории</th>
+                <th style="padding: 12px;">Страна</th>
+                <th style="padding: 12px;">Длительность</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in shows %}
+            <tr style="border-bottom: 1px solid #262b40;">
+                <td style="padding: 10px 12px; color: #94a3b8;">{{ item.show_id }}</td>
+                <td style="padding: 10px 12px;">{{ item.type }}</td>
+                <td style="padding: 10px 12px;">
+                    <strong>{{ item.title }}</strong>
+                    <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">{{ item.description[:110] }}...</div>
+                </td>
+                <td style="padding: 10px 12px;">{{ item.release_year }}</td>
+                <td style="padding: 10px 12px;"><span style="background: #262b40; padding: 3px 8px; border-radius: 4px;">{{ item.rating }}</span></td>
+                <td style="padding: 10px 12px;">{{ item.listed_in }}</td>
+                <td style="padding: 10px 12px;">{{ item.country }}</td>
+                <td style="padding: 10px 12px;">{{ item.duration }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" style="padding: 20px; text-align: center; color: #94a3b8;">По вашему запросу ничего не найдено.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+    <div>Страница {{ page }} из {{ total_pages }}</div>
+    <div style="display: flex; gap: 10px;">
+        {% if page > 1 %}
+        <a href="/?q={{ q }}&show_type={{ show_type }}&category={{ category }}&rating={{ rating }}&year={{ year }}&page={{ page - 1 }}" style="padding: 8px 14px; background: #1c2033; border-radius: 6px;">← Назад</a>
+        {% endif %}
+        {% if page < total_pages %}
+        <a href="/?q={{ q }}&show_type={{ show_type }}&category={{ category }}&rating={{ rating }}&year={{ year }}&page={{ page + 1 }}" style="padding: 8px 14px; background: #1c2033; border-radius: 6px;">Вперёд →</a>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

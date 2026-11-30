@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Вход — Netflix Catalog{% endblock %}
+{% block content %}
+<div style="max-width: 420px; margin: 60px auto; background: #161926; padding: 28px; border-radius: 10px; border: 1px solid #262b40;">
+    <h2 style="margin-top: 0;">Вход в систему</h2>
+    <p style="color: #94a3b8; font-size: 14px;">Демо-доступ: <code>admin</code> / <code>123456</code></p>
+
+    {% if error %}
+    <div style="background: #450a0a; color: #fca5a5; padding: 10px; border-radius: 6px; margin-bottom: 16px;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/login" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="text" name="username" placeholder="Логин" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+    </form>
+
+    <hr style="border: 0; border-top: 1px solid #262b40; margin: 24px 0;">
+
+    <h3 style="margin-top: 0; font-size: 16px;">Или зарегистрировать новый аккаунт</h3>
+    <form method="post" action="/register" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="text" name="username" placeholder="Новый логин" required>
+        <input type="password" name="password" placeholder="Новый пароль" required>
+        <button type="submit" class="btn-secondary">Зарегистрироваться</button>
+    </form>
+</div>
+{% endblock %}
